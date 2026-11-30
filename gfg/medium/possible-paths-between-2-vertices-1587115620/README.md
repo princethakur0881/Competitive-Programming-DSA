@@ -42,7 +42,7 @@ There are 3 paths from 0 to 3.
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-30T14:24:46.439Z  
+**Submitted:** 2026-11-30T17:20:26.795Z  
 
 ```java
 class Solution {

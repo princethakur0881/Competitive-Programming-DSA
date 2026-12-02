@@ -71,7 +71,7 @@ In total, $6 + 2 + 3 = 11$ pairs change.
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T14:51:47.083Z  
+**Submitted:** 2026-12-02T15:01:59.393Z  
 
 ```java
 import java.util.*;
@@ -82,7 +82,32 @@ class Codechef
 {
 	public static void main (String[] args) throws java.lang.Exception
 	{
-		// your code goes here
+		Scanner sc = new Scanner(System.in);
+		int t = sc.nextInt();
+		while(t-->0){
+		    int n = sc.nextInt();
+		    int x = sc.nextInt();
+		    int y = sc.nextInt();
+		    long[] arr= new long[n+1];
+		    for(int i=1;i<=n;i++){
+		        arr[i]=sc.nextInt();
+		    }
+		    int [] brr = new int[n+1];
+		    for(int i=1;i<=n;i++){
+		        brr[i] =sc.nextInt();
+		    }
+		    int miniB  = Math.min(brr[x],brr[y]);
+		    int mixiB = Math.max(brr[x],brr[y]);
+		    
+		    long mid = 0;
+		    for(int i=0;i<=n;i++){
+		        if(brr[i]>miniB && brr[i]<mixiB){
+		            mid+=arr[i];
+		        }
+		    }
+		    long answers = (arr[x]*arr[y])+(arr[x]+arr[y])*mid;
+		    System.out.println(answers);
+		}
 
 	}
 }

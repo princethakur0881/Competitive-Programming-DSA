@@ -43,7 +43,7 @@ Output
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-03T10:35:31.415Z  
+**Submitted:** 2026-12-03T10:44:24.186Z  
 
 ```java
 import java.util.*;
@@ -57,14 +57,22 @@ class Codechef
 	Scanner sc = new Scanner(System.in);
 	int t = sc.nextInt();
 	while(t-->0){
-	    int n =sc.nextInt();
-	    int sum =0;
-	    while(n>0){
-	        int digit = n%10;
-	        sum+=digit;
-	        n/=10;
-	    }
-	    System.out.println(sum);
+	   // int n =sc.nextInt();
+	   // int sum =0;
+	   // while(n>0){
+	   //     int digit = n%10;
+	   //     sum+=digit;
+	   //     n/=10;
+	   // }
+	   // System.out.println(sum);
+	   int n =sc.nextInt();
+	   String str = String.valueOf(n);
+	   int sum =0;
+	  for(int i=0;i<str.length();i++){
+	      sum+=str.charAt(i)-'0';
+	      
+	  }
+	  System.out.println(sum);
 	}
 
 	}

@@ -17,8 +17,8 @@ class Codechef
 	   //     n/=10;
 	   // }
 	   // System.out.println(sum);
-	   int n =sc.nextInt();
-	   String str = String.valueOf(n);
+	  
+	   String str = String.valueOf(sc.nextInt());
 	   int sum =0;
 	  for(int i=0;i<str.length();i++){
 	      sum+=str.charAt(i)-'0';

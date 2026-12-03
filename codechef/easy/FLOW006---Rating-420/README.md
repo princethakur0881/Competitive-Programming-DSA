@@ -43,7 +43,7 @@ Output
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-03T10:44:24.186Z  
+**Submitted:** 2026-12-03T10:44:53.793Z  
 
 ```java
 import java.util.*;
@@ -65,8 +65,8 @@ class Codechef
 	   //     n/=10;
 	   // }
 	   // System.out.println(sum);
-	   int n =sc.nextInt();
-	   String str = String.valueOf(n);
+	  
+	   String str = String.valueOf(sc.nextInt());
 	   int sum =0;
 	  for(int i=0;i<str.length();i++){
 	      sum+=str.charAt(i)-'0';

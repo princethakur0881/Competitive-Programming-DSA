@@ -41,24 +41,27 @@ Input:int[][] grid = new int[][]{{3, 2}, {1, 0}};Output: 0
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms (beats 63.56%)  
-**Memory:** 46.1 MB (beats 95.84%)  
-**Submitted:** 2026-12-06T10:54:03.555Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 46.7 MB (beats 30.34%)  
+**Submitted:** 2026-12-06T11:00:56.697Z  
 
 ```java
 class Solution {
     public int countNegatives(int[][] grid) {
         int n = grid.length;
         int m = grid[0].length;
-        int count =0;
-        for(int i=0;i<n;i++){
-            for(int j =0;j<m;j++){
-                if(grid[i][j]<0){
-                    count++;
-                }
-            }
-        }
-        return count;
+int row =0;
+int col =m-1;
+int count=0;
+while(row<n && col>=0){
+    if(grid[row][col]<0){
+        count+=(n-row);col--;
+    }
+    else{
+        row++;
+    }
+}
+return count;
     }
 }
 ```

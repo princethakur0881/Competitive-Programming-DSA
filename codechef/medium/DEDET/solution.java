@@ -17,18 +17,14 @@ class Codechef
 		        int ey =sc.nextInt();
 		        int bx =sc.nextInt();
 		        int by =sc.nextInt();
-		  
+		   
 		  int moves = Math.abs(sx-ex)+Math.abs(sy-ey);
-		  if(sx==ex && ex==bx){
-		      if((by>sy && by<ey) ||(by>ey &&by<sy)){
-		          moves+=2;
-		      }
-		  }
-		        else if(sy==ey && ey==by){
-		            if((by>sx && bx<ex) || (bx>ex && bx<sx)){
-		                moves+=2;
-		            }
-		        }
+		boolean blockedInRow = (sx==ex && sx==bx) && (by>Math.min(sy,ey)  && by<Math.max(sy,ey));
+		boolean blockedInRCol = (sy==ey && sy==by) && (bx>Math.min(sx,ex)  && bx<Math.max(sx,ex));
+		
+	if(blockedInRow || blockedInRow){
+	    moves+=2;
+	}
 		        System.out.println(moves);
 		        
 		    }

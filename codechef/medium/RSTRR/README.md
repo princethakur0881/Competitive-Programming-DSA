@@ -60,7 +60,7 @@ abab
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-07T14:32:45.789Z  
+**Submitted:** 2026-12-07T14:34:39.537Z  
 
 ```java
 import java.util.*;
@@ -73,7 +73,7 @@ class Codechef
     static String rearrange (String s){
         int n = s.length();
         int freq[] =new int[26];
-        for(char ch:s.tiCharArray()){
+        for(char ch:s.toCharArray()){
             freq[ch-'a']++;
         }
         int maxFreq = 0;
@@ -81,13 +81,13 @@ class Codechef
             maxFreq = Math.max(maxFreq,f);
         }
         if(maxFreq>(n+1)/2){
-            return -1;
+            return "-1";
         }
-        priorityQueue<int[]> pq = new priorityQueue<>(
+        PriorityQueue<int[]> pq = new PriorityQueue<>(
             (a,b)->b[1]-a[1]);
             for(int i=0;i<26;i++){
                 if(freq[i]>0){
-                    pq.offer(new int []{i,freq});
+                    pq.offer(new int []{i,freq[i]});
                 }
             }
             
@@ -110,7 +110,7 @@ class Codechef
                 int [] last = pq.poll();
                 ans.append((char)(last[0]+'a'));
             }
-            returnans.toString();
+            return ans.toString();
     }
 	public static void main (String[] args) throws java.lang.Exception
 	{

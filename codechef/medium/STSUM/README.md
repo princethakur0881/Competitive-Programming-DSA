@@ -88,14 +88,14 @@ There is a single node and no edges. Its subtree sum is $\mathbf{1}$.
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-07T14:14:22.598Z  
+**Submitted:** 2026-12-07T14:19:19.623Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
 
 using namespace std;
 vector<vector<int>> adj;
-vector<long, long> subTree_sum;
+vector<long long> subTree_sum;
 void dfs(int u, int parent){
     subTree_sum[u] =u;
     for(int v: adj[u]){
@@ -106,22 +106,22 @@ void dfs(int u, int parent){
     }
 }
 int main() {
-ios_base::sync_with_studio(false);
-cin.tie(NULL);
+ios::sync_with_stdio(false);
+cin.tie(nullptr);
 
 int n;
 if(!(cin>>n))return 0;
-adj.assign(n+1,{});
+adj.resize(n+1);
 subTree_sum.assign(n+1,0);
 for(int i=0;i<n-1;++i){
     int u,v;
     cin>>u>>v;
     adj[u].push_back(v);
-    adj[v].push.back(u);
+    adj[v].push_back(u);
 }
     dfs(1,0);
     for(int i=1;i<=n;++i){
-        cout<<subTree_sum[i]<<(i==n ?'\n':' ');
+        cout<<subTree_sum[i]<<" ";
     }
     cout<<"\n";
     

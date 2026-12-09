@@ -8,8 +8,8 @@ static final long NEGINF = Long.MIN_VALUE;
 	public static void main (String[] args) throws java.lang.Exception
 	{
 Scanner sc = new Scanner(System.in);
-int t = sc.nextInt();
 StringBuilder ans = new StringBuilder();
+int t = sc.nextInt();
 while(t-->0){
     int n = sc.nextInt();
     int q = sc.nextInt();
@@ -35,13 +35,13 @@ for(int i=0;i<n;i++){
         maxOdd[i+1] = Math.max(maxOdd[i+1],s-val);
     }
     s = val-s;
-    
+}
     while(q-->0){
         long k = sc.nextInt();
         int l = 0;
         int h =n;
         while(l<h){
-            int mid =l+(h-l)/2;
+            int mid =l+(h-l+1)/2;
             if(k<minEven[mid] && k>maxOdd[mid]){
                 l =mid;
                 
@@ -55,7 +55,7 @@ for(int i=0;i<n;i++){
     }
     ans.append('\n');
 }
-}
+
 System.out.print(ans);
 
 	}

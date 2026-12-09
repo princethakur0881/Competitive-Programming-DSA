@@ -45,15 +45,13 @@ while(t-->0){
     }
     int ans = Integer.MAX_VALUE;
     int k = lowerBound(pref,n,m);
-    if(k<=m){
-        ans =k;
-        }
+    if(pref[m]>=n){
+        ans =k;}
           for(int j=0;j<m;j++){
               int power = brr[m-1-j];
               int remain = suffix[power+1];
               if(pref[m]-power<remain){
-                  continue;
-              }
+                  continue;}
               int l= 0;
               int r =m-1;
               while(l<r){
@@ -64,20 +62,16 @@ while(t-->0){
                       
                   }else{
                       sum = pref[mid+1]-power;
-                      
                   }
                   if(sum>=remain){
                       r = mid;
-                      
                   }else{
-                      l=mid+1;
-                  }
+                      l=mid+1;}
               }
        ans = Math.min(ans,1+l);
     }
     out.append(ans==Integer.MAX_VALUE?-1:ans)
     .append("\n");
-    
 }
 System.out.print(out);
 

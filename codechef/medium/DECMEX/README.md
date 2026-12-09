@@ -65,7 +65,7 @@ So the possible arrays are $[1, 2, 3]$, $[2, 2, 3]$, $[3, 2, 3]$, $[1, 3, 3]$ an
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:45:06.971Z  
+**Submitted:** 2026-12-09T15:46:40.588Z  
 
 ```java
 import java.util.*;
@@ -95,7 +95,7 @@ class Codechef
 
                     if (arr[i] >= m) {
                         
-                        nextDp[a[i]] = (nextDp[a[i]] + dp[m]) % MOD;
+                        nextDp[arr[i]] = (nextDp[arr[i]] + dp[m]) % MOD;
                     } else {
                         // Walk right until we see 'm', counting running max updates
                         int curMax = arr[i];

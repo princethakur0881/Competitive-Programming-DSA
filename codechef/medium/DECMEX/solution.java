@@ -1,47 +1,76 @@
+import java.util.Scanner;
 import java.util.*;
+import java.lang.*;
 
-class Codechef {
-    static final long MOD = 998244353;
-
-    public static void main(String[] args) {
+public class Main {
+    static final long MOD = 998244353L;
+   public static void main(String[] args) throws java.lang.Exception {
         Scanner sc = new Scanner(System.in);
-        if (!sc.hasNextInt()) return;
-        int t = sc.nextInt();
-
+      int t = sc.nextInt();
+        StringBuilder sb = new StringBuilder();
         while (t-- > 0) {
             int n = sc.nextInt();
-            int[] a = new int[n + 2];
-            for (int i = 1; i <= n; i++) {
+            int[] a = new int[n];
+            for (int i = 0; i < n; i++) {
+               
                 a[i] = sc.nextInt();
             }
-            a[n + 1] = n + 1; // Virtual ceiling element at n + 1
-
-            // dp[l][r] = ways to form B[l..r-1] given B[r] = A[r] and all B[l..r-1] <= A[r]
-            long[][] dp = new long[n + 2][n + 2];
-
-            for (int r = 1; r <= n + 1; r++) {
-                dp[r][r] = 1;
-                for (int l = r - 1; l >= 1; l--) {
-                    long total = 0;
-
-                    // Option 1: B[l] stays A[l] (allowed only if A[l] <= A[r])
-                    if (a[l] <= a[r]) {
-                        total = (total + dp[l + 1][r]) % MOD;
-                    }
-
-                    // Option 2: B[l] copies A[k] from the leftmost unchanged witness k in (l, r]
-                    for (int k = l + 1; k <= r; k++) {
-                        if (a[l] < a[k] && a[k] <= a[r]) {
-                            // B[l+1..k-1] must all be <= A[k], and B[k..r-1] is independent
-                            total = (total + dp[l + 1][k] * dp[k][r]) % MOD;
-                        }
-                    }
-
-                    dp[l][r] = total;
-                }
+       
+            int[] ng = new int[n];
+            int[] stack = new int[n];
+            int sp = 0;
+            for (int i = n - 1; i >= 0; i--) {
+                while (sp > 0 && a[stack[sp - 1]] <= a[i]) sp--;
+                ng[i] = sp > 0 ? stack[sp - 1] : -1;
+                stack[sp++] = i;
+            }
+            List<List<Integer>> children = new ArrayList<>();
+            for (int i = 0; i < n; i++) children.add(new ArrayList<>());
+            for (int i = 0; i < n; i++) {
+                if (ng[i] != -1) children.get(ng[i]).add(i);
             }
 
-            System.out.println(dp[1][n + 1]);
+            int L = n + 2;
+            long[][] m = new long[n][];
+            long ans = 1;
+            for (int i = 0; i < n; i++) {
+                long[] q = new long[L];
+                q[0] = 1;
+                for (int c : children.get(i)) {
+                    q = mul(q, m[c], L);
+                    m[c] = null;
+                }
+                if (ng[i] == -1) {
+                    ans = ans * q[0] % MOD;
+                    continue;
+                }
+                long[] res = new long[L];
+                long[] S = new long[L];
+                long run = 0;
+                for (int d = 0; d < L; d++) {
+                    run = (run + q[d]) % MOD;
+                    S[d] = run;
+                }
+                res[0] = (2 * q[0] + q[1]) % MOD;
+                for (int e = 1; e < L; e++) {
+                    res[e] = S[Math.min(e + 1, L - 1)];
+                }
+                m[i] = res;
+            }
+            sb.append(ans % MOD).append("\n");
         }
+        System.out.print(sb);
+    }
+    static long[] mul(long[] x, long[] y, int L) {
+        long[] r = new long[L];
+        for (int i = 0; i < L; i++) {
+            if (x[i] == 0) continue;
+            long xv = x[i];
+            for (int j = 0; i + j < L; j++) {
+                if (y[j] == 0) continue;
+                r[i + j] = (r[i + j] + xv * y[j]) % MOD;
+            }
+        }
+        return r;
     }
 }

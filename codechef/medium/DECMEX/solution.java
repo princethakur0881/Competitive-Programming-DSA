@@ -7,47 +7,41 @@ class Codechef {
         Scanner sc = new Scanner(System.in);
         if (!sc.hasNextInt()) return;
         int t = sc.nextInt();
-        
+
         while (t-- > 0) {
             int n = sc.nextInt();
-            int[] a = new int[n + 1];
+            int[] a = new int[n + 2];
             for (int i = 1; i <= n; i++) {
                 a[i] = sc.nextInt();
             }
+            a[n + 1] = n + 1; // Virtual ceiling element at n + 1
 
-            long[] dp = new long[n + 1];
-            dp[a[n]] = 1; // Base case: last element
+            // dp[l][r] = ways to form B[l..r-1] given B[r] = A[r] and all B[l..r-1] <= A[r]
+            long[][] dp = new long[n + 2][n + 2];
 
-            for (int i = n - 1; i >= 1; i--) {
-                long[] nextDp = new long[n + 1];
-                for (int m = 1; m <= n; m++) {
-                    if (dp[m] == 0) continue;
+            for (int r = 1; r <= n + 1; r++) {
+                dp[r][r] = 1;
+                for (int l = r - 1; l >= 1; l--) {
+                    long total = 0;
 
-                    if (a[i] >= m) {
-                        // A[i] becomes the new suffix maximum
-                        nextDp[a[i]] = (nextDp[a[i]] + dp[m]) % MOD;
-                    } else {
-                        // Walk right until we see 'm', counting running max updates
-                        int curMax = a[i];
-                        long ways = 1;
-                        for (int j = i + 1; j <= n; j++) {
-                            if (a[j] > curMax) {
-                                curMax = a[j];
-                                ways++;
-                            }
-                            if (a[j] == m) break;
-                        }
-                        nextDp[m] = (nextDp[m] + dp[m] * ways) % MOD;
+                    // Option 1: B[l] stays A[l] (allowed only if A[l] <= A[r])
+                    if (a[l] <= a[r]) {
+                        total = (total + dp[l + 1][r]) % MOD;
                     }
+
+                    // Option 2: B[l] copies A[k] from the leftmost unchanged witness k in (l, r]
+                    for (int k = l + 1; k <= r; k++) {
+                        if (a[l] < a[k] && a[k] <= a[r]) {
+                            // B[l+1..k-1] must all be <= A[k], and B[k..r-1] is independent
+                            total = (total + dp[l + 1][k] * dp[k][r]) % MOD;
+                        }
+                    }
+
+                    dp[l][r] = total;
                 }
-                dp = nextDp;
             }
 
-            long ans = 0;
-            for (int m = 1; m <= n; m++) {
-                ans = (ans + dp[m]) % MOD;
-            }
-            System.out.println(ans);
+            System.out.println(dp[1][n + 1]);
         }
     }
 }

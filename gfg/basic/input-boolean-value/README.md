@@ -26,7 +26,7 @@ Output: 0
 **Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T11:54:49.988Z  
+**Submitted:** 2026-12-09T11:54:55.161Z  
 
 ```py
 # code here

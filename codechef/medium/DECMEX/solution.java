@@ -25,7 +25,7 @@ class Codechef
 
                     if (arr[i] >= m) {
                         
-                        nextDp[a[i]] = (nextDp[a[i]] + dp[m]) % MOD;
+                        nextDp[arr[i]] = (nextDp[arr[i]] + dp[m]) % MOD;
                     } else {
                         // Walk right until we see 'm', counting running max updates
                         int curMax = arr[i];

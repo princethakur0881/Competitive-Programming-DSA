@@ -24,7 +24,7 @@ Output: 19
 **Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T11:45:58.498Z  
+**Submitted:** 2026-12-09T11:55:07.079Z  
 
 ```py
 d = float(input())

@@ -61,7 +61,7 @@ Output
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:32:01.233Z  
+**Submitted:** 2026-12-09T15:34:48.693Z  
 
 ```java
 import java.util.*;
@@ -78,17 +78,17 @@ int t = sc.nextInt();
 StringBuilder ans = new StringBuilder();
 while(t-->0){
     int n = sc.nextInt();
-    int q = sc.nexInt();
+    int q = sc.nextInt();
     int arr[] =new int[n];
     for(int i=0;i<n;i++){
         arr[i] =sc.nextInt();
     }
-    Arrays.sort();
+    Arrays.sort(arr);
     long[] minEven =new long[n+1];
     long maxOdd[] = new long[n+1];
 minEven[0] = INF;
 maxOdd[0] =NEGINF;
-lonf s = 0;
+long s = 0;
 for(int i=0;i<n;i++){
     minEven[i+1] = minEven[i];
     maxOdd[i+1] = maxOdd[i];
@@ -116,10 +116,10 @@ for(int i=0;i<n;i++){
                 h=mid-1;
             }
         }
-        ans.append(l).append("");
+        ans.append(l).append(' ');
         
     }
-    ans.apppend('\n');
+    ans.append('\n');
 }
 }
 System.out.print(ans);

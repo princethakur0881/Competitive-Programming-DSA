@@ -39,38 +39,24 @@ Output
 
 ## Solution
 
-**Language:** Java  
+**Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-03T10:05:19.164Z  
+**Submitted:** 2026-12-09T11:39:58.510Z  
 
-```java
-import java.util.*;
-import java.lang.*;
-import java.io.*;
+```py
+t = int(input())
 
-class Codechef
-{
-	public static void main (String[] args) throws java.lang.Exception
-	{
-	Scanner sc = new Scanner(System.in);
-
-	    int t = sc.nextInt();
-	    while(t-->0){
-	        int a =sc.nextInt();
-	        int b = sc.nextInt();
-	        int c = sc.nextInt();
-	        int add = a+b+c;
-	       int max = Math.max(a,Math.max(b,c));
-	       int  min = Math.min(a,Math.min(b,c));
-	        add -=(max+min);
-	        System.out.println(add);
-	        
-	    }
-	
-
-	}
-}
+while t> 0:
+    a,b,c = map(int,input().split())
+    if (b<=a<=c) or (c<=a<=b):
+        print(a)
+    elif (a<=b<=c)or(c<=b<=a):
+        print(b)
+    else:
+        print(c)
+    t-=1
+    
 
 ```
 

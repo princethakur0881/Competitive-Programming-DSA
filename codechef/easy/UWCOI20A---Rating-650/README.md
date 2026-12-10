@@ -36,43 +36,24 @@ Output
 
 ## Solution
 
-**Language:** Java  
+**Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-18T14:24:17.943Z  
+**Submitted:** 2026-12-10T17:21:08.789Z  
 
-```java
-import java.util.*;
-import java.lang.*;
-import java.io.*;
-
-class Codechef
-{
-	public static void main (String[] args) throws java.lang.Exception
-	{
-Scanner sc  = new Scanner(System.in);
-if(sc.hasNextInt()){
-    int t = sc.nextInt();
-    while(t-->0){
-        int n = sc.nextInt();
-        int arr[] = new int[n];
-        for(int i=0;i<n;i++){
-            arr[i] = sc.nextInt();
-        }
-        int largest = arr[0];
-        for(int i=0;i<n;i++){
-            if(largest<arr[i]){
-                largest = arr[i];
-            }
-        }
-        System.out.println(largest);
-    }
+```py
+# cook your dish here
+t = int(input())
+while t>0:
+    n = int(input())
+    arr = [int(x) for x in input().split()]
+    maxi= arr[0]
+    for i in range(1,n):
+        if arr[i]>maxi:
+            maxi = arr[i]
     
-}
-
-	}
-}
-
+    t-=1
+    print(maxi)
 ```
 
 ---

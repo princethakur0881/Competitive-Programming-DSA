@@ -57,22 +57,17 @@ NO
 
 ## Solution
 
-**Language:** Java  
+**Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-08T17:27:42.316Z  
+**Submitted:** 2026-12-10T17:10:24.018Z  
 
-```java
-public static String solve(int N, int X, int[] A) {
-        for(int i=0;i<N;i++){
-            if(A[i]==X){
-                return "YES";
-            }
-
-        }
-        return "NO";
-}
-
+```py
+def solve(N, X, A):
+   if X in A:
+       return "YES"
+   else:
+        return "NO"
 ```
 
 ---

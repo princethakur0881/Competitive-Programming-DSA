@@ -41,37 +41,22 @@ Output
 
 ## Solution
 
-**Language:** Java  
+**Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-05T18:27:19.059Z  
+**Submitted:** 2026-12-11T17:44:07.008Z  
 
-```java
-import java.util.*;
-import java.lang.*;
-import java.io.*;
+```py
+# cook your dish here
+n =int(input())
+arr =[]
+for _ in range(n):
+    x = int(input())
+    arr.append(x)
+arr.sort()
 
-class Codechef
-{
-	public static void main (String[] args) throws java.lang.Exception
-	{
-	 Scanner sc = new Scanner(System.in);
-        int N = sc.nextInt();
-        int arr[] = new int[N];
-        
-        for (int i = 0; i < N; i++) {
-            arr[i] = sc.nextInt();
-        }
-        
-        Arrays.sort(arr); // Built-in efficient sort (O(N log N))
-        
-        for (int x : arr) {
-            System.out.println(x);
-        }
-
-	}
-}
-
+for num in arr:
+    print(num)
 ```
 
 ---

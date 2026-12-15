@@ -78,37 +78,31 @@ true
 
 ## Solution
 
-**Language:** Java  
+**Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-06T11:44:53.356Z  
+**Submitted:** 2026-12-15T17:05:26.087Z  
 
-```java
-class StackUsingQueues {
-       Queue<Integer> q1 = new LinkedList<>();
-    Queue<Integer> q2 = new LinkedList<>();
-    public void push(int x) {
-           q2.add(x);
-        while (!q1.isEmpty()) {
-            q2.add(q1.poll());}
-               Queue<Integer> temp = q1;
-        q1 = q2;
-        q2 = temp;
-    }
-    
-    public int pop() {
-        return q1.poll();
-    }
-    
-    public int top() {
-        return q1.peek();
-    }
-    
-    public boolean empty() {
-        return q1.isEmpty();
-    }
-    
-}
+```py
+class StackUsingQueues:
+    def __init__(self):
+        self.q1 = deque()
+        self.q2 = deque()
+
+    def push(self, x):
+        self.q2.append(x)
+        while self.q1:
+            self.q2.append(self.q1.popleft())
+        self.q1, self.q2 = self.q2, self.q1
+
+    def pop(self):
+        return self.q1.popleft()
+
+    def top(self):
+        return self.q1[0]
+
+    def empty(self):
+        return not self.q1
 ```
 
 ---

@@ -55,48 +55,28 @@ Output
 
 ## Solution
 
-**Language:** Java  
+**Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-18T14:40:21.701Z  
+**Submitted:** 2026-12-17T16:59:20.508Z  
 
-```java
-import java.util.*;
-import java.lang.*;
-import java.io.*;
+```py
+def isValidParenthesis(s: str) -> bool:
+    stack = []
+    for char in s:
+        if char == '(':
+            stack.append(char)
+        elif char == ')':
+            if not stack:
+                return False
+            stack.pop()
+    return len(stack) == 0
 
-class Codechef
-{
-	public static void main (String[] args) throws java.lang.Exception
-	{
-	Scanner sc = new Scanner(System.in);
-if(sc.hasNextInt()){
-    int t = sc.nextInt();
-    while(t-->0){
-        String s = sc.next();
-        System.out.println(isValidParenthesis(s)?1:0);
-    }
-}
-}
-static boolean isValidParenthesis(String s){
-    Stack<Character> stack = new Stack<>();
-    for(char c: s.toCharArray()){
-        if(c=='('){
-            stack.push(c);
-        }else if(c==')'){
-            if(stack.isEmpty()){
-                return false;
-            }
-            stack.pop();
-        }
-    }
-
-return stack.isEmpty();
-
-
-	}
-}
-
+if __name__ == "__main__":
+    T = int(input().strip())
+    for _ in range(T):
+        S = input().strip()
+        print(1 if isValidParenthesis(S) else 0)
 ```
 
 ---

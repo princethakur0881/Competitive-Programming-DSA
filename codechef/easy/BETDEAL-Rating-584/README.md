@@ -54,45 +54,23 @@ BOTH
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 0.14 s  
+**Language:** Python  
+**Runtime:** 0.01 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-21T16:50:26.045Z  
+**Submitted:** 2026-12-21T16:55:26.624Z  
 
-```java
-import java.util.*;
-import java.lang.*;
-import java.io.*;
-
-class Codechef
-{
-	public static void main (String[] args) throws java.lang.Exception
-	{
-	Scanner sc = new Scanner(System.in);
-	int t = Integer.parseInt(sc.nextLine());
-	int prodOfA = 100;
-	int prodOfB = 200;
-	while(t-->0){
-	String[] inputs = sc.nextLine().split(" ");
-	int a = Integer.parseInt(inputs[0]);
-	int b = Integer.parseInt(inputs[1]);
-	if(prodOfA-a==prodOfB-2*b){
-	    System.out.println("BOTH");
-	}
-	else if(prodOfA-a<prodOfB-2*b){
-	    System.out.println("FIRST");
-	}
-	else{
-	    System.out.println("SECOND");
-	}
-	
-	    
-	}
-	sc.close();
-
-	}
-}
-
+```py
+# cook your dish here
+t = int(input())
+while t>0:
+    a,b =map(int,input().split())
+    if 100-a==200-2*b:
+        print("BOTH")
+    elif 100-a>200-2*b:
+        print("SECOND")
+    else:
+        print("FIRST")
+    t-=1
 ```
 
 ---

@@ -27,12 +27,20 @@ Explanation: Since there is single element, both min and max are same.
 **Language:** Python  
 **Runtime:** 0.05 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-21T13:02:44.184Z  
+**Submitted:** 2026-12-21T13:06:31.735Z  
 
 ```py
 class Solution:
     def getMinMax(self, arr: list[int]) -> tuple[int, int]:
-        return(min(arr),max(arr))
+        # return(min(arr),max(arr))
+        min =arr[0]
+        max = arr[0]
+        for i in arr:
+            if i<min:
+                min=i
+            elif i>max:
+                max =i
+        return (min,max)
         
 ```
 

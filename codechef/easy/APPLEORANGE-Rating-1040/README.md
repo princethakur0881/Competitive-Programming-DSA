@@ -49,36 +49,23 @@ Output
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 0.15 s  
+**Language:** Python  
+**Runtime:** 0.02 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-23T16:32:19.556Z  
+**Submitted:** 2026-12-23T16:38:35.652Z  
 
-```java
-import java.util.*;
-import java.lang.*;
-import java.io.*;
-
-class Codechef
-{
-	public static void main (String[] args) throws java.lang.Exception
-	{
-	Scanner scanner = new Scanner(System.in);
-        int t = scanner.nextInt(); // Read the number of test cases
-        while (t-- > 0) {
-            int n = scanner.nextInt(); // Read the first integer
-            int m = scanner.nextInt(); // Read the second integer
-            System.out.println(gcd(n, m)); // Output the GCD of n and m
-        }
-        scanner.close();
-    }
-
-    // Method to calculate GCD
-    public static int gcd(int a, int b) {
-        return b == 0 ? a : gcd(b, a % b);
-
-	}
-}
+```py
+def gcd(n,m):
+    if m==0:
+        return n
+    return gcd(m,n%m)
+    
+t = int(input())
+while t>0:
+    app,org = map(int,input().split())
+    ans = gcd(app,org)
+    print(ans)
+    t-=1
 
 ```
 

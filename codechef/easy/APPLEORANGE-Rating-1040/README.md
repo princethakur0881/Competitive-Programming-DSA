@@ -52,7 +52,7 @@ Output
 **Language:** Python  
 **Runtime:** 0.02 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-23T16:38:35.652Z  
+**Submitted:** 2026-12-23T16:39:00.433Z  
 
 ```py
 def gcd(n,m):
@@ -63,8 +63,7 @@ def gcd(n,m):
 t = int(input())
 while t>0:
     app,org = map(int,input().split())
-    ans = gcd(app,org)
-    print(ans)
+    print(gcd(app,org))
     t-=1
 
 ```

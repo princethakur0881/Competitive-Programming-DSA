@@ -6,6 +6,5 @@ def gcd(n,m):
 t = int(input())
 while t>0:
     app,org = map(int,input().split())
-    ans = gcd(app,org)
-    print(ans)
+    print(gcd(app,org))
     t-=1

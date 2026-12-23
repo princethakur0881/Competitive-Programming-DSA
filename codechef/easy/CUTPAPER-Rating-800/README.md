@@ -48,22 +48,36 @@ Output
 
 ## Solution
 
-**Language:** Python  
-**Runtime:** 0.01 s  
+**Language:** Java  
+**Runtime:** 0.15 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-23T16:23:33.750Z  
+**Submitted:** 2026-12-23T16:28:53.628Z  
 
-```py
-# cook your dish here
-def solve():
-    t = int(input())
-    
-    for _ in range(t):
-        n, k = map(int, input().split())
-        print((n // k) * (n // k))
+```java
+import java.util.*;
+import java.lang.*;
+import java.io.*;
 
-if __name__ == "__main__":
-    solve()
+class Codechef
+{
+	public static void main (String[] args) throws java.lang.Exception
+	{
+	 Scanner scanner = new Scanner(System.in);
+        
+        int t = scanner.nextInt(); // Read number of test cases
+        while (t-- > 0) {
+            int n = scanner.nextInt(); // Read n
+            int k = scanner.nextInt(); // Read k
+            
+            // Calculate and print the result
+            System.out.println((n / k) * (n / k));
+        }
+        
+        scanner.close();
+
+	}
+}
+
 ```
 
 ---

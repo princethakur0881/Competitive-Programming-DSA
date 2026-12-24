@@ -59,7 +59,7 @@ Bob
 **Language:** Python  
 **Runtime:** 0.00 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-24T14:51:36.614Z  
+**Submitted:** 2026-12-24T14:55:56.597Z  
 
 ```py
 for _ in range(int(input())):

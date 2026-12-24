@@ -52,7 +52,7 @@ Output
 **Language:** Python  
 **Runtime:** 0.02 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-23T16:39:00.433Z  
+**Submitted:** 2026-12-24T14:50:57.753Z  
 
 ```py
 def gcd(n,m):

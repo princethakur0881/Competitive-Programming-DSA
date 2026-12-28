@@ -63,9 +63,9 @@ All numbers are greater than `-1`. So the answer is index `0`.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0.40 s  
+**Runtime:** 0.32 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-27T15:13:32.416Z  
+**Submitted:** 2026-12-28T16:14:23.669Z  
 
 ```java
  static int solve(int[] nums, int x) {

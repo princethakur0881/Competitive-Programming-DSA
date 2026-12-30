@@ -67,9 +67,9 @@ The maximum total profit achievable over all valid topological orders is `1 + 6 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 429 ms (beats 36.84%)  
-**Memory:** 153.3 MB (beats 65.79%)  
-**Submitted:** 2026-12-29T15:21:45.680Z  
+**Runtime:** 391 ms (beats 75.68%)  
+**Memory:** 153.5 MB (beats 35.14%)  
+**Submitted:** 2026-12-30T16:02:29.970Z  
 
 ```java
 class Solution {

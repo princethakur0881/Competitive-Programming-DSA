@@ -39,14 +39,14 @@ Output: 1
 
  **Constraints:** 
 
-- 1 <= bad <= n <= 231 - 1
+- `1 <= bad <= n <= 231 - 1`
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 28 ms (beats 5.26%)  
-**Memory:** 41.8 MB (beats 17.90%)  
-**Submitted:** 2026-12-14T17:41:10.983Z  
+**Runtime:** 31 ms (beats 5.48%)  
+**Memory:** 42.2 MB (beats 6.78%)  
+**Submitted:** 2027-01-01T17:00:20.038Z  
 
 ```java
 /* The isBadVersion API is defined in the parent class VersionControl.
